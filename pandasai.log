@@ -3396,3 +3396,1464 @@ pandasai.exceptions.InvalidOutputValueMismatch: Result must be in the format of 
 
 2026-12-08 00:29:19 [ERROR] Pipeline failed on step 6: Result must be in the format of dictionary of type and value
 2026-12-08 00:29:20 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:03:48 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:03:48 [INFO] Question: Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+2026-12-08 01:03:48 [INFO] Running PandasAI with langchain_groq-chat LLM...
+2026-12-08 01:03:48 [INFO] Prompt ID: f456b469-b57c-4758-a52e-cef14a42954c
+2026-12-08 01:03:48 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-12-08 01:03:48 [INFO] Executing Step 0: ValidatePipelineInput
+2026-12-08 01:03:48 [INFO] Executing Step 1: CacheLookup
+2026-12-08 01:03:48 [INFO] Executing Step 2: PromptGeneration
+2026-12-08 01:03:48 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+66,1,89,88,61,314.0,5.46,1.79,negative
+53,0,134,170,154,135.0,13.7,0.262,positive
+21,0,98,200,73,541.0,2.89,0.64,negative
+</dataframe>
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+2026-12-08 01:03:48 [INFO] Executing Step 3: CodeGenerator
+2026-12-08 01:03:49 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:03:49 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+66,1,89,88,61,314.0,5.46,1.79,negative
+53,0,134,170,154,135.0,13.7,0.262,positive
+21,0,98,200,73,541.0,2.89,0.64,negative
+</dataframe>
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+            
+2026-12-08 01:03:49 [INFO] Code generated:
+            ```
+            # TODO: import the required dependencies
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Write code here
+df = dfs[0]
+
+# Plot scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+fig, ax = plt.subplots()
+
+# Plot Age vs Systolic blood pressure
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+
+# Plot Age vs Diastolic blood pressure
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+
+plt.tight_layout()
+plt.savefig('scatter_plot_age_bp.png')
+plt.close()
+
+# Declare result var
+result = { "type": "plot", "value": "scatter_plot_age_bp.png" }
+            ```
+            
+2026-12-08 01:03:49 [INFO] Executing Step 4: CachePopulation
+2026-12-08 01:03:49 [INFO] Executing Step 5: CodeCleaning
+2026-12-08 01:03:49 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:03:49 [INFO] 
+Code running:
+```
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:03:49 [INFO] Executing Step 6: CodeExecution
+2026-12-08 01:03:49 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:03:49 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-12-08 01:03:49 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:03:49 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:03:49 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+66,1,89,88,61,314.0,5.46,1.79,negative
+53,0,134,170,154,135.0,13.7,0.262,positive
+21,0,98,200,73,541.0,2.89,0.64,negative
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:03:49 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:03:50 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:03:50 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+66,1,89,88,61,314.0,5.46,1.79,negative
+53,0,134,170,154,135.0,13.7,0.262,positive
+21,0,98,200,73,541.0,2.89,0.64,negative
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:03:50 [INFO] Code generated:
+            ```
+            df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'temp_chart.png'}
+            ```
+            
+2026-12-08 01:03:50 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:03:50 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:03:50 [INFO] 
+Code running:
+```
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:03:51 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:03:51 [WARNING] Failed to execute code retrying with a correction framework [retry number: 2]
+2026-12-08 01:03:51 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:03:51 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:03:51 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+66,1,89,88,61,314.0,5.46,1.79,negative
+53,0,134,170,154,135.0,13.7,0.262,positive
+21,0,98,200,73,541.0,2.89,0.64,negative
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:03:51 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:03:52 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:03:52 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+66,1,89,88,61,314.0,5.46,1.79,negative
+53,0,134,170,154,135.0,13.7,0.262,positive
+21,0,98,200,73,541.0,2.89,0.64,negative
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:03:52 [INFO] Code generated:
+            ```
+            df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+            ```
+            
+2026-12-08 01:03:52 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:03:52 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:03:52 [INFO] 
+Code running:
+```
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:03:53 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:03:53 [WARNING] Failed to execute code retrying with a correction framework [retry number: 3]
+2026-12-08 01:03:53 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:03:53 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:03:53 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+66,1,89,88,61,314.0,5.46,1.79,negative
+53,0,134,170,154,135.0,13.7,0.262,positive
+21,0,98,200,73,541.0,2.89,0.64,negative
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:03:53 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:03:54 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:03:54 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+66,1,89,88,61,314.0,5.46,1.79,negative
+53,0,134,170,154,135.0,13.7,0.262,positive
+21,0,98,200,73,541.0,2.89,0.64,negative
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a scatter plot of Age against Systolic blood pressure and Diastolic blood pressure
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:03:54 [INFO] Code generated:
+            ```
+            df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.close()
+result = {'type': 'plot', 'value': fig}
+            ```
+            
+2026-12-08 01:03:54 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:03:54 [INFO] 
+Code running:
+```
+df = dfs[0]
+fig, ax = plt.subplots()
+ax.scatter(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', color='blue')
+ax.scatter(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', color='red')
+ax.set_xlabel('Age')
+ax.set_ylabel('Blood Pressure (mmHg)')
+ax.set_title('Age vs Systolic and Diastolic Blood Pressure')
+ax.legend()
+plt.tight_layout()
+plt.close()
+result = {'type': 'plot', 'value': fig}
+        ```
+2026-12-08 01:03:54 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'matplotlib.figure.Figure'> must match with type plot
+
+2026-12-08 01:03:54 [ERROR] Pipeline failed on step 6: Value type <class 'matplotlib.figure.Figure'> must match with type plot
+2026-12-08 01:04:21 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:21 [INFO] Question: Plot a line chart of Blood sugar against Age
+2026-12-08 01:04:21 [INFO] Running PandasAI with langchain_groq-chat LLM...
+2026-12-08 01:04:21 [INFO] Prompt ID: da90aa3b-8f47-4053-9b7d-71a269b4c731
+2026-12-08 01:04:21 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-12-08 01:04:21 [INFO] Executing Step 0: ValidatePipelineInput
+2026-12-08 01:04:21 [INFO] Executing Step 1: CacheLookup
+2026-12-08 01:04:21 [INFO] Executing Step 2: PromptGeneration
+2026-12-08 01:04:21 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+78,1,63,124,73,270.0,0.826,0.196,positive
+91,0,87,70,89,240.0,15.83,0.83,negative
+33,1,99,119,54,82.0,3.32,0.039,positive
+</dataframe>
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ Plot a line chart of Blood sugar against Age
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+2026-12-08 01:04:21 [INFO] Executing Step 3: CodeGenerator
+2026-12-08 01:04:21 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:21 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+78,1,63,124,73,270.0,0.826,0.196,positive
+91,0,87,70,89,240.0,15.83,0.83,negative
+33,1,99,119,54,82.0,3.32,0.039,positive
+</dataframe>
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ Plot a line chart of Blood sugar against Age
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+            
+2026-12-08 01:04:21 [INFO] Code generated:
+            ```
+            # TODO: import the required dependencies
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Write code here
+df = dfs[0]
+
+# Create a line chart of Blood sugar against Age
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('blood_sugar_vs_age.png')
+plt.close()
+
+# Declare result var: 
+result = {
+    "type": "plot",
+    "value": "blood_sugar_vs_age.png"
+}
+            ```
+            
+2026-12-08 01:04:21 [INFO] Executing Step 4: CachePopulation
+2026-12-08 01:04:21 [INFO] Executing Step 5: CodeCleaning
+2026-12-08 01:04:21 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:04:21 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:04:21 [INFO] Executing Step 6: CodeExecution
+2026-12-08 01:04:22 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:04:22 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-12-08 01:04:22 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:04:22 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:04:22 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+78,1,63,124,73,270.0,0.826,0.196,positive
+91,0,87,70,89,240.0,15.83,0.83,negative
+33,1,99,119,54,82.0,3.32,0.039,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Blood sugar against Age
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:04:22 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:04:22 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:22 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+78,1,63,124,73,270.0,0.826,0.196,positive
+91,0,87,70,89,240.0,15.83,0.83,negative
+33,1,99,119,54,82.0,3.32,0.039,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Blood sugar against Age
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:04:22 [INFO] Code generated:
+            ```
+            df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+            ```
+            
+2026-12-08 01:04:22 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:04:22 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:04:22 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:04:23 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:04:23 [WARNING] Failed to execute code retrying with a correction framework [retry number: 2]
+2026-12-08 01:04:23 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:04:23 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:04:23 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+78,1,63,124,73,270.0,0.826,0.196,positive
+91,0,87,70,89,240.0,15.83,0.83,negative
+33,1,99,119,54,82.0,3.32,0.039,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Blood sugar against Age
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:04:23 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:04:23 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:23 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+78,1,63,124,73,270.0,0.826,0.196,positive
+91,0,87,70,89,240.0,15.83,0.83,negative
+33,1,99,119,54,82.0,3.32,0.039,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Blood sugar against Age
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:04:23 [INFO] Code generated:
+            ```
+            df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+            ```
+            
+2026-12-08 01:04:23 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:04:23 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:04:23 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:04:24 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:04:24 [WARNING] Failed to execute code retrying with a correction framework [retry number: 3]
+2026-12-08 01:04:24 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:04:24 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:04:24 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+78,1,63,124,73,270.0,0.826,0.196,positive
+91,0,87,70,89,240.0,15.83,0.83,negative
+33,1,99,119,54,82.0,3.32,0.039,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Blood sugar against Age
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:04:24 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:04:25 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:25 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+78,1,63,124,73,270.0,0.826,0.196,positive
+91,0,87,70,89,240.0,15.83,0.83,negative
+33,1,99,119,54,82.0,3.32,0.039,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Blood sugar against Age
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:04:25 [INFO] Code generated:
+            ```
+            df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'temp_chart.png'}
+            ```
+            
+2026-12-08 01:04:25 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:04:25 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:04:25 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Blood sugar'], marker='o')
+plt.xlabel('Age')
+plt.ylabel('Blood sugar')
+plt.title('Blood sugar against Age')
+plt.grid(True)
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:04:25 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:04:25 [ERROR] Pipeline failed on step 6: Value type <class 'str'> must match with type plot
+2026-12-08 01:04:41 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:41 [INFO] Question: Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+2026-12-08 01:04:41 [INFO] Running PandasAI with langchain_groq-chat LLM...
+2026-12-08 01:04:41 [INFO] Prompt ID: 2dc66d92-ad1d-410e-a04a-6078bdc12eb6
+2026-12-08 01:04:41 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-12-08 01:04:41 [INFO] Executing Step 0: ValidatePipelineInput
+2026-12-08 01:04:41 [INFO] Executing Step 1: CacheLookup
+2026-12-08 01:04:41 [INFO] Executing Step 2: PromptGeneration
+2026-12-08 01:04:41 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+14,1,120,183,48,189.0,4.55,0.91,negative
+24,0,75,153,38,104.0,9.09,0.122,negative
+74,1,96,148,84,82.0,1.92,0.192,positive
+</dataframe>
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+2026-12-08 01:04:41 [INFO] Executing Step 3: CodeGenerator
+2026-12-08 01:04:42 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:42 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+14,1,120,183,48,189.0,4.55,0.91,negative
+24,0,75,153,38,104.0,9.09,0.122,negative
+74,1,96,148,84,82.0,1.92,0.192,positive
+</dataframe>
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+            
+2026-12-08 01:04:42 [INFO] Code generated:
+            ```
+            # TODO: import the required dependencies
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Write code here
+df = dfs[0]
+
+# Create a line chart of Age on x-axis against Systolic and Diastolic blood pressure on y-axis
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('temp_chart.png')
+plt.close()
+
+# Declare result var: 
+result = { "type": "plot", "value": "temp_chart.png" }
+            ```
+            
+2026-12-08 01:04:42 [INFO] Executing Step 4: CachePopulation
+2026-12-08 01:04:42 [INFO] Executing Step 5: CodeCleaning
+2026-12-08 01:04:42 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:04:42 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:04:42 [INFO] Executing Step 6: CodeExecution
+2026-12-08 01:04:44 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:04:44 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-12-08 01:04:44 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:04:44 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:04:44 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+14,1,120,183,48,189.0,4.55,0.91,negative
+24,0,75,153,38,104.0,9.09,0.122,negative
+74,1,96,148,84,82.0,1.92,0.192,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:04:44 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:04:44 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:44 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+14,1,120,183,48,189.0,4.55,0.91,negative
+24,0,75,153,38,104.0,9.09,0.122,negative
+74,1,96,148,84,82.0,1.92,0.192,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:04:44 [INFO] Code generated:
+            ```
+            import matplotlib.pyplot as plt
+
+df = dfs[0]
+
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+            ```
+            
+2026-12-08 01:04:44 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:04:44 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:04:44 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:04:46 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:04:46 [WARNING] Failed to execute code retrying with a correction framework [retry number: 2]
+2026-12-08 01:04:46 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:04:46 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:04:46 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+14,1,120,183,48,189.0,4.55,0.91,negative
+24,0,75,153,38,104.0,9.09,0.122,negative
+74,1,96,148,84,82.0,1.92,0.192,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:04:46 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:04:47 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:47 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+14,1,120,183,48,189.0,4.55,0.91,negative
+24,0,75,153,38,104.0,9.09,0.122,negative
+74,1,96,148,84,82.0,1.92,0.192,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:04:47 [INFO] Code generated:
+            ```
+            df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+            ```
+            
+2026-12-08 01:04:47 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:04:47 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:04:47 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:04:49 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:04:49 [WARNING] Failed to execute code retrying with a correction framework [retry number: 3]
+2026-12-08 01:04:49 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-12-08 01:04:49 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-12-08 01:04:49 [INFO] Using prompt: <dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+14,1,120,183,48,189.0,4.55,0.91,negative
+24,0,75,153,38,104.0,9.09,0.122,negative
+74,1,96,148,84,82.0,1.92,0.192,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-12-08 01:04:49 [INFO] Executing Step 1: CodeGenerator
+2026-12-08 01:04:49 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 01:04:49 [INFO] Retrying request to /openai/v1/chat/completions in 2.000000 seconds
+2026-12-08 01:04:51 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-08 01:04:51 [INFO] Retrying request to /openai/v1/chat/completions in 2.000000 seconds
+2026-12-08 01:04:54 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 01:04:54 [INFO] Prompt used:
+            
+<dataframe>
+dfs[0]:1319x9
+Age,Gender,Heart rate,Systolic blood pressure,Diastolic blood pressure,Blood sugar,CK-MB,Troponin,Result
+14,1,120,183,48,189.0,4.55,0.91,negative
+24,0,75,153,38,104.0,9.09,0.122,negative
+74,1,96,148,84,82.0,1.92,0.192,positive
+</dataframe>
+
+
+The user asked the following question:
+### QUERY
+ Plot a line chart of Age on the x-axis against Systolic blood pressure and Diastolic blood pressure on the y-axis.
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-12-08 01:04:54 [INFO] Code generated:
+            ```
+            df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'temp_chart.png'}
+            ```
+            
+2026-12-08 01:04:54 [INFO] Executing Step 2: CodeCleaning
+2026-12-08 01:04:54 [INFO] Saving charts to C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\exports\charts\temp_chart.png
+2026-12-08 01:04:54 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(10, 6))
+plt.plot(df['Age'], df['Systolic blood pressure'], label='Systolic blood pressure', marker='o')
+plt.plot(df['Age'], df['Diastolic blood pressure'], label='Diastolic blood pressure', marker='s')
+plt.xlabel('Age')
+plt.ylabel('Blood Pressure')
+plt.title('Age vs Blood Pressure')
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig('C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png')
+plt.close()
+result = {'type': 'plot', 'value': 'C:/Users/Shukur Alam/OneDrive/Documents/LLM-Data-Analysis/exports/charts/temp_chart.png'}
+        ```
+2026-12-08 01:04:55 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\Shukur Alam\OneDrive\Documents\LLM-Data-Analysis\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 97, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value type <class 'str'> must match with type plot
+
+2026-12-08 01:04:55 [ERROR] Pipeline failed on step 6: Value type <class 'str'> must match with type plot
