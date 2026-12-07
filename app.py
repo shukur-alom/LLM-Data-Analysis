@@ -12,7 +12,7 @@ st.set_page_config(page_title="Data Analysis with LLM", layout="wide")
 def init_llm():
     """Initialize the Groq LLM."""
     try:
-        return ChatGroq(model_name="llama3-70b-8192", api_key=os.environ["GROQ_API_KEY"])
+        return ChatGroq(model_name="qwen/qwen3.8-27b", api_key=os.environ["GROQ_API_KEY"])
     except KeyError:
         st.error("Error: GROQ_API_KEY environment variable not set.")
         return None
